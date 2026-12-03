@@ -6,7 +6,7 @@
 #    By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 16:36:44 by soel-hou          #+#    #+#              #
-#    Updated: 2026/12/03 17:16:19 by soel-hou         ###   ########.fr        #
+#    Updated: 2026/12/03 18:33:29 by soel-hou         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,7 @@ CFLAGS = -Wall -Wextra -Werror
 
 SRC = main.c \
       parsing/parsing_numbers.c \
-      parsing/parsing_flag.c \
+      parsing/parsing_flags.c \
       parsing/ft_atoi.c \
       parsing/alpha_checker.c \
       parsing/stacking.c \

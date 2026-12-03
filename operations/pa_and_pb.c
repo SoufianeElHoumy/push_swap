@@ -6,11 +6,11 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:41:20 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/11/26 16:10:24 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:25:56 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	push_a_to_b(t_stack **stack_a, t_stack **stack_b)
 {

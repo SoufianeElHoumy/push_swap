@@ -6,11 +6,11 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:05:27 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 17:18:20 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:25:40 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	ft_atoi(char *str)// can overflow
 {

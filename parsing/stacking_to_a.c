@@ -6,11 +6,11 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:03:50 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 17:18:00 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:25:51 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	stacking(t_stack **stack_a, char *s)
 {

@@ -6,11 +6,11 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:02:55 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 17:18:33 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:25:33 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	alpha_checker(char *str)
 {

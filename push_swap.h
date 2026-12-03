@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 12:59:07 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:31:14 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ typedef	enum e_algo
 	ALGO_COMPLEX,
 	ALGO_ADAPTIVE,
 }	t_algo;
+
+# define OP_COUNT 11
 
 typedef	struct s_all
 {
@@ -60,5 +62,11 @@ void	adding_stack(t_stack **stack, t_stack *new);
 void	simple_sort(t_stack **stack_a, t_stack **stack_b);
 int		is_flag(char *s);
 void	parsing_flag(t_all *all, int arc, char **arv);
+int 	parsing_numbers(t_stack **stack_a, int arc, char **arv);
+int		alpha_checker(char *str);
+int		check_if_duplicate(t_stack **stack_a);
+int		ft_atoi(char *str);
+int		stacking(t_stack **stack_a, char *s);
+
 
 #endif

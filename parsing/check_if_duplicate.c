@@ -6,11 +6,11 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:04:35 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 17:18:27 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:25:37 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	check_if_duplicate(t_stack **stack_a)
 {
