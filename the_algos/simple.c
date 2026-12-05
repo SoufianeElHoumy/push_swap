@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:29:41 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:26:15 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/05 09:17:28 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static void	min_to_top(t_stack **stack_a)
 	remamber = 0;
 	i = 0;
 	if (stack_a == NULL || *stack_a == NULL)
-	return ;
+		return ;
 	temp = *stack_a;
 	min = temp->content;
 	while (temp)

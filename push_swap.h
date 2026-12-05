@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:31:14 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:20:40 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,12 @@
 # include <stddef.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include <math.h>
 
 typedef struct s_stack
 {
 	int				content;
+	int				rank;
 	struct s_stack	*next;
 }	t_stack;
 
@@ -67,6 +69,7 @@ int		alpha_checker(char *str);
 int		check_if_duplicate(t_stack **stack_a);
 int		ft_atoi(char *str);
 int		stacking(t_stack **stack_a, char *s);
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
 
 
 #endif
