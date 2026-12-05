@@ -6,13 +6,13 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:05:10 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/05 11:53:16 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:34:29 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ranking(t_stack *stack_a)
+static void	ranking(t_stack *stack_a)
 {
 	t_stack	*temp;
 	t_stack	*current;
@@ -36,42 +36,30 @@ void	ranking(t_stack *stack_a)
 	}
 }
 
-int	elements_counter(t_stack *stack_a)
+static int	chunk_size(t_all *data)
 {
-	int		counter;
+	return ((int)sqrt(data->elements_counter));
+}
+
+static void	process_chunks(t_all *data, int size, int chunk)
+{
 	t_stack	*temp;
-
-	temp = stack_a;
-	counter = 0;
-	while (temp)
-	{
-		counter++;
-		temp = temp->next;
-	}
-	return (counter);
-}
-
-int	chunk_size(t_stack *stack_a)
-{
-	int	element_total;
-	int	chunk_total;
-
-	chunk_total = 0;
-	element_total = elements_counter(stack_a);
-	chunk_total = sqrt(element_total);
-	return (chunk_total);
-}
-
-void	process_chunks(t_all *data, int size, int chunk)
-{
-	int	i;
-	int	min;
-	int	max;
+	int		i;
+	int		count;
+	int		min;
+	int		max;
 
 	i = 0;
+	count = 0;
 	min = chunk * size;
 	max = min + size - 1;
-	while (i < data->total)
+	temp = data->stack_a;
+	while (temp)
+	{
+		count++;
+		temp = temp->next;
+	}
+	while (i < count && data->stack_a)
 	{
 		if (data->stack_a->rank >= min && data->stack_a->rank <= max)
 			push_a_to_b(&data->stack_a, &data->stack_b);
@@ -81,6 +69,32 @@ void	process_chunks(t_all *data, int size, int chunk)
 	}
 }
 
+static void	max_to_top(t_all *data)
+{
+	t_stack	*temp;
+	int		max;
+	int		i;
+	int		remamber;
+
+	remamber = 0;
+	i = 0;
+	if (data->stack_b == NULL)
+		return ;
+	temp = data->stack_b;
+	max = temp->rank;
+	while (temp)
+	{
+		if (temp->rank > max)
+		{
+			max = temp->rank;
+			remamber = i;
+		}
+		temp = temp->next;
+		i++;
+	}
+	rotate_stack(data, remamber);
+}
+
 void	medium_sort(t_all *data)
 {
 	int	chunk;
@@ -88,12 +102,19 @@ void	medium_sort(t_all *data)
 	int	total;
 
 	ranking(data->stack_a);
-	total = elements_counter(data->stack_a);
-	size = chunk_size(data->stack_a);
+	total = data->elements_counter;
+	if (total < 2)
+		return ;
+	size = chunk_size(data);
 	chunk = 0;
 	while (chunk * size < total)
 	{
 		process_chunks(data, size, chunk);
 		chunk++;
+	}
+	while (data->stack_b)
+	{
+		max_to_top(data);
+		push_b_to_a(&data->stack_a, &data->stack_b);
 	}
 }

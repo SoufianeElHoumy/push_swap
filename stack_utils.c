@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:33 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/11/28 11:03:05 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:18:11 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,17 +24,45 @@ t_stack	*new_node(int number)
 	return (new);
 }
 
-void	adding_stack(t_stack **stack, t_stack *new)
+void	adding_stack(t_all *data, t_stack **stack, t_stack *new)
 {
 	t_stack	*temp;
 
 	if (*stack == NULL)
-	{
 		*stack = new;
-		return ;
+	else
+	{
+		temp = *stack;
+		while (temp->next != NULL)
+			temp = temp->next;
+		temp->next = new;
 	}
-	temp = *stack;
-	while (temp->next != NULL)
+	data->elements_counter++;
+}
+
+void	rotate_stack(t_all *data, int remamber)
+{
+	t_stack	*temp;
+	int		size_b;
+
+	size_b = 0;
+	temp = data->stack_b;
+	while (temp)
+	{
+		size_b++;
 		temp = temp->next;
-	temp->next = new;
+	}
+	if (remamber <= size_b / 2)
+	{
+		while (remamber-- > 0)
+			rotate_b(&data->stack_b);
+	}
+	else
+	{
+		while (size_b - remamber > 0)
+		{
+			reverse_rotate_b(&data->stack_b);
+			remamber++;
+		}
+	}
 }

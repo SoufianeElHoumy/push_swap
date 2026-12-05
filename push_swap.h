@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/04 18:20:40 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:24:42 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,21 @@ typedef	enum e_algo
 	ALGO_ADAPTIVE,
 }	t_algo;
 
-# define OP_COUNT 11
+typedef enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR,
+	OP_COUNT
+}
 
 typedef	struct s_all
 {
@@ -41,6 +55,7 @@ typedef	struct s_all
 	t_stack		*stack_b;
 	int			total;
 	int			count[OP_COUNT];
+	int			element_counter;
 	long		disorder;
 	t_algo		strategy;
 	t_algo		used;

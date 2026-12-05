@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:50:14 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:26:06 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:12:38 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	sa(t_stack **stack)
 	value = temp->content;
 	temp->content = temp->next->content;
 	temp->next->content = value;
+	data->count[SA]++;
 }
 
 void	sb(t_stack **stack)
