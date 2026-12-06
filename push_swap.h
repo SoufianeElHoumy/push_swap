@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/05 16:24:42 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:30:38 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stddef.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include <unistd.h>
 # include <math.h>
 
 typedef struct s_stack
@@ -47,7 +48,7 @@ typedef enum e_op
 	RRB,
 	RRR,
 	OP_COUNT
-}
+} t_op;
 
 typedef	struct s_all
 {
@@ -55,7 +56,7 @@ typedef	struct s_all
 	t_stack		*stack_b;
 	int			total;
 	int			count[OP_COUNT];
-	int			element_counter;
+	int			elements_counter;
 	long		disorder;
 	t_algo		strategy;
 	t_algo		used;
@@ -63,28 +64,33 @@ typedef	struct s_all
 	int			bench;
 }	t_all;
 
-void	sa(t_stack **stack);
-void	sb(t_stack **stack);
-void	ss(t_stack **stack_a, t_stack **stack_b);
-void	push_a_to_b(t_stack **stack_a, t_stack **stack_b);
-void	push_b_to_a(t_stack **stack_a, t_stack **stack_b);
-void	rotate_a(t_stack **stack);
-void	rotate_b(t_stack **stack);
-void	rotate_a_and_b(t_stack **stack_a, t_stack **stack_b);
-void	reverse_rotate_a(t_stack **stack);
-void	reverse_rotate_b(t_stack **stack);
-void	rra_and_rrb(t_stack **stack_a, t_stack **stack_b);
+void	sa(t_all *data);
+void	sb(t_all *data);
+void	ss(t_all *data);
+void	push_a_to_b(t_all *data);
+void	push_b_to_a(t_all *data);
+void	rotate_a(t_all *data);
+void	rotate_b(t_all *data);
+void	rotate_a_and_b(t_all *data);
+void	reverse_rotate_a(t_all *data);
+void	reverse_rotate_b(t_all *data);
+void	rra_and_rrb(t_all *data);
 t_stack	*new_node(int number);
-void	adding_stack(t_stack **stack, t_stack *new);
-void	simple_sort(t_stack **stack_a, t_stack **stack_b);
+void	adding_stack(t_all *data, t_stack **stack, t_stack *new);
+void	simple_sort(t_all *data);
 int		is_flag(char *s);
-void	parsing_flag(t_all *all, int arc, char **arv);
-int 	parsing_numbers(t_stack **stack_a, int arc, char **arv);
+int		parsing_flag(t_all *all, int arc, char **arv);
+int		parsing_numbers(t_all *data, int arc, char **arv, int start);
 int		alpha_checker(char *str);
 int		check_if_duplicate(t_stack **stack_a);
 int		ft_atoi(char *str);
-int		stacking(t_stack **stack_a, char *s);
+int		ft_sqrt(int n);
+int		stacking(t_all *data, char *s);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
+void	medium_sort(t_all *data);
+void	adaptive_sort(t_all *data);
+void	rotate_stack(t_all *data, int remamber);
+
 
 
 #endif

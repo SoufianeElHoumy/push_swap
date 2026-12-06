@@ -6,17 +6,14 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:06:37 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 19:09:56 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:09:00 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int		is_flag(char *str)
+int	is_flag(char *str)
 {
-	int i;
-
-	i = 0;
 	if (str[0] == '-' && str[1] == '-')
 		return (1);
 	return (0);
@@ -24,13 +21,13 @@ int		is_flag(char *str)
 
 static void	ft_strategy(t_all *all, t_algo strategy)
 {
-	if (set == 1)
+	if (all->set == 1)
 	{
 		printf("Error");
 		exit(0);
 	}
 	all->strategy = strategy;
-	set = 1;
+	all->set = 1;
 }
 
 static void	ft_flag(t_all *all, char *s)
@@ -52,17 +49,17 @@ static void	ft_flag(t_all *all, char *s)
 	}
 }
 
-void	parsing_flag(t_all *all, int arc, char **arv)
+int	parsing_flag(t_all *all, int arc, char **arv)
 {
 	int	i;
 
-	i = 0;
-	while(i < arc)
+	i = 1;
+	if (arc < 2)
+		return(1);
+	while (i < arc && (is_flag(arv[i]) == 1))
 	{
-		if (is_flag(arv[i]) == 1)
-		{
-			ft_flag(all, arv[i]);
-		}
+		ft_flag(all, arv[i]);
 		i++;
 	}
+	return (i);
 }

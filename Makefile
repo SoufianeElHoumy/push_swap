@@ -6,7 +6,7 @@
 #    By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 16:36:44 by soel-hou          #+#    #+#              #
-#    Updated: 2026/12/03 18:33:29 by soel-hou         ###   ########.fr        #
+#    Updated: 2026/12/06 16:06:40 by soel-hou         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,12 +22,17 @@ SRC = main.c \
       parsing/parsing_flags.c \
       parsing/ft_atoi.c \
       parsing/alpha_checker.c \
-      parsing/stacking.c \
+      parsing/stacking_to_a.c \
       parsing/check_if_duplicate.c \
+	  parsing/ft_strncmp.c \
       operations/sa_and_sb.c \
       operations/pa_and_pb.c \
       operations/ra_and_rb.c \
-      operations/rra_and_rrb.c
+      operations/rra_and_rrb.c \
+	  the_algos/adaptive.c \
+	  the_algos/medium.c \
+	  the_algos/simple.c \
+	  stack_utils.c
 
 OBJ = $(SRC:.c=.o)
 

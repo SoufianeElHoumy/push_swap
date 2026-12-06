@@ -6,52 +6,58 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:08:14 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:26:03 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:37:28 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	reverse_rotate_a(t_stack **stack)
+void	reverse_rotate_a(t_all *data)
 {
 	t_stack	*temp;
 	t_stack	*last;
 
-	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+	if (data->stack_a == NULL || data->stack_a->next == NULL)
 		return ;
-	last = *stack;
+	last = data->stack_a;
 	while (last->next != NULL)
 	{
 		temp = last;
 		last = last->next;
 	}
 	temp->next = NULL;
-	last->next = *stack;
-	*stack = last;
+	last->next = data->stack_a;
+	data->stack_a = last;
+	write(1, "rra\n", 4);
+	data->count[RRA]++;
 }
 
-void	reverse_rotate_b(t_stack **stack)
+void	reverse_rotate_b(t_all *data)
 {
 	t_stack	*temp;
 	t_stack	*last;
 
-	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+	if (data->stack_b == NULL || data->stack_b->next == NULL)
 		return ;
-	last = *stack;
+	last = data->stack_b;
 	while (last->next != NULL)
 	{
 		temp = last;
 		last = last->next;
 	}
 	temp->next = NULL;
-	last->next = *stack;
-	*stack = last;
+	last->next = data->stack_b;
+	data->stack_b = last;
+	write(1, "rrb\n", 4);
+	data->count[RRB]++;
 }
 
-void	rra_and_rrb(t_stack **stack_a, t_stack **stack_b)
+void	rra_and_rrb(t_all *data)
 {
-	reverse_rotate_a(stack_a);
-	reverse_rotate_b(stack_b);
+	reverse_rotate_a(data);
+	reverse_rotate_b(data);
+	write(1, "rrr\n", 4);
+	data->count[RRR]++;
 }
 
 // int main()

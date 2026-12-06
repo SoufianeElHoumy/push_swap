@@ -6,13 +6,13 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:29:41 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/05 15:51:35 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:33:09 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	min_to_top(t_stack **stack_a)
+static void	min_to_top(t_all *data)
 {
 	t_stack	*temp;
 	int		min;
@@ -21,9 +21,9 @@ static void	min_to_top(t_stack **stack_a)
 
 	remamber = 0;
 	i = 0;
-	if (stack_a == NULL || *stack_a == NULL)
+	if (data->stack_a == NULL)
 		return ;
-	temp = *stack_a;
+	temp = data->stack_a;
 	min = temp->content;
 	while (temp)
 	{
@@ -36,16 +36,16 @@ static void	min_to_top(t_stack **stack_a)
 		i++;
 	}
 	while (remamber-- > 0)
-		rotate_a(stack_a);
+		rotate_a(data);
 }
 
-void	simple_sort(t_stack **stack_a, t_stack **stack_b)
+void	simple_sort(t_all *data)
 {
-	while (*stack_a != NULL)
+	while (data->stack_a != NULL)
 	{
-		min_to_top(stack_a);
-		push_a_to_b(stack_a, stack_b);
+		min_to_top(data);
+		push_a_to_b(data);
 	}
-	while (*stack_b != NULL)
-		push_b_to_a(stack_b);
+	while (data->stack_b != NULL)
+		push_b_to_a(data);
 }

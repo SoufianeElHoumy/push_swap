@@ -6,48 +6,54 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:17:04 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:25:59 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:23:45 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rotate_a(t_stack **stack)
+void	rotate_a(t_all *data)
 {
 	t_stack	*temp;
 	t_stack	*last;
 
-	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+	if (data->stack_a == NULL || data->stack_a->next == NULL)
 		return ;
-	temp = *stack;
-	*stack = (*stack)->next;
-	last = *stack;
+	temp = data->stack_a;
+	data->stack_a = data->stack_a->next;
+	last = data->stack_a;
 	while (last->next != NULL)
 		last = last->next;
 	last->next = temp;
 	temp->next = NULL;
+	write(1, "ra\n", 3);
+	data->count[RA]++;
 }
 
-void	rotate_b(t_stack **stack)
+void	rotate_b(t_all *data)
 {
 	t_stack	*temp;
 	t_stack	*last;
 
-	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+	if (data->stack_b == NULL || data->stack_b->next == NULL)
 		return ;
-	temp = *stack;
-	*stack = (*stack)->next;
-	last = *stack;
+	temp = data->stack_b;
+	data->stack_b = data->stack_b->next;
+	last = data->stack_b;
 	while (last->next != NULL)
 		last = last->next;
 	last->next = temp;
 	temp->next = NULL;
+	write(1, "rb\n", 3);
+	data->count[RB]++;
 }
 
-void	rotate_a_and_b(t_stack **stack_a, t_stack **stack_b)
+void	rotate_a_and_b(t_all *data)
 {
-	rotate_a(stack_a);
-	rotate_b(stack_b);
+	rotate_a(data);
+	rotate_b(data);
+	write(1, "rr\n", 3);
+	data->count[RRA]++;
 }
 
 // int main()

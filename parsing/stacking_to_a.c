@@ -6,13 +6,13 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:03:50 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/03 18:25:51 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:30:22 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	stacking(t_stack **stack_a, char *s)
+int	stacking(t_all *data, char *s)
 {
 	t_stack	*node;
 	int		number;
@@ -21,6 +21,6 @@ int	stacking(t_stack **stack_a, char *s)
 	node = new_node(number);
 	if (node == NULL)
 		return (1);
-	adding_stack(stack_a, node);
+	adding_stack(data, &data->stack_a, node);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:05:10 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/05 17:34:29 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:25:13 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static void	ranking(t_stack *stack_a)
 
 static int	chunk_size(t_all *data)
 {
-	return ((int)sqrt(data->elements_counter));
+	return ((int)ft_sqrt(data->elements_counter));
 }
 
 static void	process_chunks(t_all *data, int size, int chunk)
@@ -62,9 +62,9 @@ static void	process_chunks(t_all *data, int size, int chunk)
 	while (i < count && data->stack_a)
 	{
 		if (data->stack_a->rank >= min && data->stack_a->rank <= max)
-			push_a_to_b(&data->stack_a, &data->stack_b);
+			push_a_to_b(data);
 		else
-			rotate_a(&data->stack_a);
+			rotate_a(data);
 		i++;
 	}
 }
@@ -115,6 +115,6 @@ void	medium_sort(t_all *data)
 	while (data->stack_b)
 	{
 		max_to_top(data);
-		push_b_to_a(&data->stack_a, &data->stack_b);
+		push_b_to_a(data);
 	}
 }

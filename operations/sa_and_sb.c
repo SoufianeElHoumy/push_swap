@@ -6,43 +6,48 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:50:14 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/05 16:12:38 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:20:27 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	sa(t_stack **stack)
+void	sa(t_all *data)
 {
 	t_stack	*temp;
 	int		value;
 
-	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+	if (data->stack_a == NULL || data->stack_a->next == NULL)
 		return ;
-	temp = *stack;
+	temp = data->stack_a;
 	value = temp->content;
 	temp->content = temp->next->content;
 	temp->next->content = value;
+	write(1, "sa\n", 3);
 	data->count[SA]++;
 }
 
-void	sb(t_stack **stack)
+void	sb(t_all *data)
 {
 	t_stack	*temp;
 	int		value;
 
-	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+	if (data->stack_b == NULL || data->stack_b->next == NULL)
 		return ;
-	temp = *stack;
+	temp = data->stack_b;
 	value = temp->content;
 	temp->content = temp->next->content;
 	temp->next->content = value;
+	write(1, "sb\n", 3);
+	data->count[SB]++;
 }
 
-void	ss(t_stack **stack_a, t_stack **stack_b)
+void	ss(t_all *data)
 {
-	sa(stack_a);
-	sb(stack_b);
+	sa(data);
+	sb(data);
+	write(1, "ss\n", 3);
+	data->count[SS]++;
 }
 // int main()
 // {
