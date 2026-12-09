@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:06:37 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/09 11:33:31 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:54:20 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static void	ft_strategy(t_all *all, t_algo strategy)
 	if (all->set == 1)
 	{
 		printf("Error");
-		exit(0);
+		exit(1);
 	}
 	all->strategy = strategy;
 	all->set = 1;
