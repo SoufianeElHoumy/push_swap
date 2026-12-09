@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 17:30:38 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:50:54 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,10 @@
 
 # include <stddef.h>
 # include <stdio.h>
+# include <stdarg.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <math.h>
+# include <stdio.h>
 
 typedef struct s_stack
 {
@@ -26,7 +27,7 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
-typedef	enum e_algo
+typedef enum e_algo
 {
 	ALGO_SIMPLE,
 	ALGO_MEDIUM,
@@ -48,9 +49,9 @@ typedef enum e_op
 	RRB,
 	RRR,
 	OP_COUNT
-} t_op;
+}	t_op;
 
-typedef	struct s_all
+typedef struct s_all
 {
 	t_stack		*stack_a;
 	t_stack		*stack_b;
@@ -75,6 +76,14 @@ void	rotate_a_and_b(t_all *data);
 void	reverse_rotate_a(t_all *data);
 void	reverse_rotate_b(t_all *data);
 void	rra_and_rrb(t_all *data);
+
+void	ft_putchar(char c, int *count);
+void	ft_putstr(char *str, int *count);
+void	ft_putnbr(long nbr, int *count);
+void	ft_puthex(unsigned int nb, int *count, char *base);
+void	ft_putptr(void *add, int *count, char *base);
+int		ft_printf(const char *format, ...);
+
 t_stack	*new_node(int number);
 void	adding_stack(t_all *data, t_stack **stack, t_stack *new);
 void	simple_sort(t_all *data);
@@ -87,10 +96,10 @@ int		ft_atoi(char *str);
 int		ft_sqrt(int n);
 int		stacking(t_all *data, char *s);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
+char	**ft_split(char const *s, char c);
 void	medium_sort(t_all *data);
 void	adaptive_sort(t_all *data);
+void	complex_sort(t_all *data);
 void	rotate_stack(t_all *data, int remamber);
-
-
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:43 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 17:31:05 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:32:44 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,20 +24,14 @@ static void	int_data(t_all *data)
 
 static void	execute_sort(t_all *data)
 {
-	switch (data->strategy)
-	{
-		case ALGO_SIMPLE:
-			simple_sort(data);
-			break;
-		case ALGO_MEDIUM:
-			medium_sort(data);
-			break;
-		case ALGO_ADAPTIVE:
-			adaptive_sort(data);
-			break;
-		case ALGO_COMPLEX:
-			break;
-	}
+	if (data->strategy == ALGO_SIMPLE)
+		simple_sort(data);
+	else if (data->strategy == ALGO_MEDIUM)
+		medium_sort(data);
+	else if (data->strategy == ALGO_ADAPTIVE)
+		adaptive_sort(data);
+	else if (data->strategy == ALGO_COMPLEX)
+		simple_sort(data);
 }
 
 int	main(int arc, char **arv)
@@ -51,7 +45,10 @@ int	main(int arc, char **arv)
 	{
 		start = parsing_flag(&data, arc, arv);
 		if (parsing_numbers(&data, arc, arv, start) == 1)
-			return (1);
+		{
+			ft_printf("Error");
+			exit (1);
+		}
 		execute_sort(&data);
 	}
 }

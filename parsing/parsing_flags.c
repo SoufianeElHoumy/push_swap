@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:06:37 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 14:09:00 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:33:31 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ static void	ft_flag(t_all *all, char *s)
 		all->bench = 1;
 	else
 	{
-		printf("Error");
-		exit(0);
+		ft_printf("Error");
+		exit (1);
 	}
 }
 
@@ -55,7 +55,7 @@ int	parsing_flag(t_all *all, int arc, char **arv)
 
 	i = 1;
 	if (arc < 2)
-		return(1);
+		return (1);
 	while (i < arc && (is_flag(arv[i]) == 1))
 	{
 		ft_flag(all, arv[i]);

@@ -6,7 +6,7 @@
 #    By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 16:36:44 by soel-hou          #+#    #+#              #
-#    Updated: 2026/12/06 16:06:40 by soel-hou         ###   ########.fr        #
+#    Updated: 2026/12/09 13:43:46 by soel-hou         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,6 +18,12 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = main.c \
+      ft_printf/ft_putchar.c \
+      ft_printf/ft_putstr.c \
+      ft_printf/ft_putnbr.c \
+      ft_printf/ft_printf.c \
+      ft_printf/ft_puthex.c \
+      ft_printf/ft_putptr.c \
       parsing/parsing_numbers.c \
       parsing/parsing_flags.c \
       parsing/ft_atoi.c \
@@ -25,11 +31,13 @@ SRC = main.c \
       parsing/stacking_to_a.c \
       parsing/check_if_duplicate.c \
 	  parsing/ft_strncmp.c \
+	  parsing/ft_split.c \
       operations/sa_and_sb.c \
       operations/pa_and_pb.c \
       operations/ra_and_rb.c \
       operations/rra_and_rrb.c \
 	  the_algos/adaptive.c \
+	  the_algos/complex.c \
 	  the_algos/medium.c \
 	  the_algos/simple.c \
 	  stack_utils.c
