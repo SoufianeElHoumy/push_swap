@@ -49,6 +49,9 @@ int	main(int arc, char **arv)
 			ft_printf("Error\n");
 			exit (1);
 		}
+		if (adaptive_sort(&data) == 0)
+			return (0);
 		execute_sort(&data);
 	}
+	return (0);
 }

@@ -37,15 +37,19 @@ static double	calculate_disorder(t_stack *stack_a)
 	return ((double)mistake / total_pairs);
 }
 
-void	adaptive_sort(t_all *data)
+int	adaptive_sort(t_all *data)
 {
 	double	disorder;
 
 	disorder = calculate_disorder(data->stack_a);
-	if (disorder < 0.2)
-		simple_sort(data);
-	else if (disorder < 0.5)
-		medium_sort(data);
-	else
-		complex_sort(data);
+	if (disorder > 0)
+	{
+		if (disorder < 0.2)
+			simple_sort(data);
+		else if (disorder < 0.5)
+			medium_sort(data);
+		else
+			complex_sort(data);
+	}
+	return (0);
 }

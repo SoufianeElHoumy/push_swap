@@ -98,7 +98,7 @@ int		stacking(t_all *data, char *s);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	**ft_split(char const *s, char c);
 void	medium_sort(t_all *data);
-void	adaptive_sort(t_all *data);
+int		adaptive_sort(t_all *data);
 void	complex_sort(t_all *data);
 void	rotate_stack(t_all *data, int remamber);
 
