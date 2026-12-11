@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:05:10 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 17:25:13 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:43:09 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void	process_chunks(t_all *data, int size, int chunk)
 		if (data->stack_a->rank >= min && data->stack_a->rank <= max)
 			push_a_to_b(data);
 		else
-			rotate_a(data);
+			rotate_a(data, 0);
 		i++;
 	}
 }

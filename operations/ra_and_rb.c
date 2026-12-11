@@ -6,13 +6,13 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:17:04 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 17:23:45 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:34:40 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rotate_a(t_all *data)
+void	rotate_a(t_all *data, int skip)
 {
 	t_stack	*temp;
 	t_stack	*last;
@@ -26,11 +26,13 @@ void	rotate_a(t_all *data)
 		last = last->next;
 	last->next = temp;
 	temp->next = NULL;
+	if (skip)
+		return ;
 	write(1, "ra\n", 3);
 	data->count[RA]++;
 }
 
-void	rotate_b(t_all *data)
+void	rotate_b(t_all *data, int skip)
 {
 	t_stack	*temp;
 	t_stack	*last;
@@ -44,14 +46,16 @@ void	rotate_b(t_all *data)
 		last = last->next;
 	last->next = temp;
 	temp->next = NULL;
+	if (skip)
+		return ;
 	write(1, "rb\n", 3);
 	data->count[RB]++;
 }
 
 void	rotate_a_and_b(t_all *data)
 {
-	rotate_a(data);
-	rotate_b(data);
+	rotate_a(data, 1);
+	rotate_b(data, 1);
 	write(1, "rr\n", 3);
 	data->count[RRA]++;
 }

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/09 13:50:54 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:43:31 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,16 +65,16 @@ typedef struct s_all
 	int			bench;
 }	t_all;
 
-void	sa(t_all *data);
-void	sb(t_all *data);
+void	sa(t_all *data, int skip);
+void	sb(t_all *data, int skip);
 void	ss(t_all *data);
 void	push_a_to_b(t_all *data);
 void	push_b_to_a(t_all *data);
-void	rotate_a(t_all *data);
-void	rotate_b(t_all *data);
+void	rotate_a(t_all *data, int skip);
+void	rotate_b(t_all *data, int skip);
 void	rotate_a_and_b(t_all *data);
-void	reverse_rotate_a(t_all *data);
-void	reverse_rotate_b(t_all *data);
+void	reverse_rotate_a(t_all *data, int skip);
+void	reverse_rotate_b(t_all *data, int skip);
 void	rra_and_rrb(t_all *data);
 
 void	ft_putchar(char c, int *count);
@@ -101,5 +101,6 @@ void	medium_sort(t_all *data);
 void	adaptive_sort(t_all *data);
 void	complex_sort(t_all *data);
 void	rotate_stack(t_all *data, int remamber);
+
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:33 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 17:36:42 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:44:06 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,13 +67,13 @@ void	rotate_stack(t_all *data, int remamber)
 	if (remamber <= size_b / 2)
 	{
 		while (remamber-- > 0)
-			rotate_b(data);
+			rotate_b(data, 0);
 	}
 	else
 	{
 		while (size_b - remamber > 0)
 		{
-			reverse_rotate_b(data);
+			reverse_rotate_b(data, 0);
 			remamber++;
 		}
 	}

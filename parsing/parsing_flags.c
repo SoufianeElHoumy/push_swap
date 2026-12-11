@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:06:37 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/09 13:54:20 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:37:56 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static void	ft_strategy(t_all *all, t_algo strategy)
 {
 	if (all->set == 1)
 	{
-		printf("Error");
+		ft_printf("Error\n");
 		exit(1);
 	}
 	all->strategy = strategy;
@@ -44,7 +44,7 @@ static void	ft_flag(t_all *all, char *s)
 		all->bench = 1;
 	else
 	{
-		ft_printf("Error");
+		ft_printf("Error\n");
 		exit (1);
 	}
 }

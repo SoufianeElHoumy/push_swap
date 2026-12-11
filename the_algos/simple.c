@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:29:41 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/09 09:45:09 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:42:52 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	min_to_top(t_all *data)
 		i++;
 	}
 	while (remamber-- > 0)
-		rotate_a(data);
+		rotate_a(data, 0);
 }
 
 void	simple_sort(t_all *data)

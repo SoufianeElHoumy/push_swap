@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-bran <sel-bran@student.42.fr>          +#+  +:+       +#+        */
+/*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:23:21 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/08 09:49:17 by sel-bran         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:43:34 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	complex_sort(t_all *data)
 			if (((data->stack_a->rank >> bit) & 1) == 0)
 				push_a_to_b(data);
 			else
-				rotate_a(data);
+				rotate_a(data, 0);
 			i++;
 		}
 		while (data->stack_b)

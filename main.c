@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:43 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/09 11:32:44 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/11 09:54:40 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	main(int arc, char **arv)
 		start = parsing_flag(&data, arc, arv);
 		if (parsing_numbers(&data, arc, arv, start) == 1)
 		{
-			ft_printf("Error");
+			ft_printf("Error\n");
 			exit (1);
 		}
 		execute_sort(&data);
