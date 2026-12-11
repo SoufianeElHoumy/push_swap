@@ -12,19 +12,19 @@
 
 #include "../push_swap.h"
 
-void	ft_putptr(void *add, int *count, char *base)
+void	ft_putptr(int fd, void *add, int *count, char *base)
 {
 	unsigned long	nb;
 
 	if (add == NULL)
 	{
-		ft_putstr("(nil)", count);
+		ft_putstr(fd, "(nil)", count);
 		return ;
 	}
 	nb = (unsigned long)add;
 	if (nb >= 16)
-		ft_putptr((void *)(nb / 16), count, base);
+		ft_putptr(fd, (void *)(nb / 16), count, base);
 	if (nb < 16)
-		ft_putstr("0x", count);
-	ft_putchar(base[nb % 16], count);
+		ft_putstr(fd, "0x", count);
+	ft_putchar(fd, base[nb % 16], count);
 }

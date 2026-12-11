@@ -12,19 +12,19 @@
 
 #include "../push_swap.h"
 
-void	ft_putstr(char *str, int *count)
+void	ft_putstr(int fd, char *str, int *count)
 {
 	size_t	i;
 
 	i = 0;
 	if (str == NULL)
 	{
-		ft_putstr("(null)", count);
+		ft_putstr(fd, "(null)", count);
 		return ;
 	}
 	while (str[i] != '\0')
 	{
-		ft_putchar(str[i], count);
+		ft_putchar(fd, str[i], count);
 		i++;
 	}
 }

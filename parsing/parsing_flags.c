@@ -23,7 +23,7 @@ static void	ft_strategy(t_all *all, t_algo strategy)
 {
 	if (all->set == 1)
 	{
-		ft_printf("Error\n");
+		ft_printf(1, "Error\n");
 		exit(1);
 	}
 	all->strategy = strategy;
@@ -44,7 +44,7 @@ static void	ft_flag(t_all *all, char *s)
 		all->bench = 1;
 	else
 	{
-		ft_printf("Error\n");
+		ft_printf(1, "Error\n");
 		exit (1);
 	}
 }

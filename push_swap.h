@@ -77,12 +77,12 @@ void	reverse_rotate_a(t_all *data, int skip);
 void	reverse_rotate_b(t_all *data, int skip);
 void	rra_and_rrb(t_all *data);
 
-void	ft_putchar(char c, int *count);
-void	ft_putstr(char *str, int *count);
-void	ft_putnbr(long nbr, int *count);
-void	ft_puthex(unsigned int nb, int *count, char *base);
-void	ft_putptr(void *add, int *count, char *base);
-int		ft_printf(const char *format, ...);
+void	ft_putchar(int fd, char c, int *count);
+void	ft_putstr(int fd, char *str, int *count);
+void	ft_putnbr(int fd, long nbr, int *count);
+void	ft_puthex(int fd, unsigned int nb, int *count, char *base);
+void	ft_putptr(int fd, void *add, int *count, char *base);
+int		ft_printf(int fd, const char *format, ...);
 
 t_stack	*new_node(int number);
 void	adding_stack(t_all *data, t_stack **stack, t_stack *new);

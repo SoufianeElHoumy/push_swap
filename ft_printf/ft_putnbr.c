@@ -12,16 +12,16 @@
 
 #include "../push_swap.h"
 
-void	ft_putnbr(long nbr, int *count)
+void	ft_putnbr(int fd, long nbr, int *count)
 {
 	if (nbr < 0)
 	{
-		ft_putchar('-', count);
+		ft_putchar(fd, '-', count);
 		nbr = -nbr;
 	}
 	if (nbr > 9)
 	{
-		ft_putnbr(nbr / 10, count);
+		ft_putnbr(fd, nbr / 10, count);
 	}
-	ft_putchar(nbr % 10 + '0', count);
+	ft_putchar(fd, nbr % 10 + '0', count);
 }

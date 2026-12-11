@@ -46,7 +46,7 @@ int	main(int arc, char **arv)
 		start = parsing_flag(&data, arc, arv);
 		if (parsing_numbers(&data, arc, arv, start) == 1)
 		{
-			ft_printf("Error\n");
+			ft_printf(1, "Error\n");
 			exit (1);
 		}
 		if (adaptive_sort(&data) == 0)

@@ -12,11 +12,11 @@
 
 #include "../push_swap.h"
 
-void	ft_putchar(char c, int *count)
+void	ft_putchar(int fd, char c, int *count)
 {
 	if (*count == -1)
 		return ;
-	if (write(1, &c, 1) != 1)
+	if (write(fd, &c, 1) != 1)
 		*count = -1;
 	else
 		(*count)++;
