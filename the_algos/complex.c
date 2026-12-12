@@ -12,6 +12,30 @@
 
 #include "../push_swap.h"
 
+static void	ranking(t_stack *stack_a)
+{
+	t_stack	*temp;
+	t_stack	*current;
+	int		rank;
+
+	current = stack_a;
+	if (current == NULL)
+		return ;
+	while (current)
+	{
+		rank = 0;
+		temp = stack_a;
+		while (temp)
+		{
+			if (temp->content < current->content)
+				rank++;
+			temp = temp->next;
+		}
+		current->rank = rank;
+		current = current->next;
+	}
+}
+
 void	complex_sort(t_all *data)
 {
 	int	max_rank;
@@ -19,6 +43,7 @@ void	complex_sort(t_all *data)
 	int	bit;
 	int	i;
 
+	ranking(data->stack_a);
 	max_rank = data->elements_counter - 1;
 	max_bits = 0;
 	while ((max_rank >> max_bits) != 0)

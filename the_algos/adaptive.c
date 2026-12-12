@@ -34,22 +34,22 @@ static double	calculate_disorder(t_stack *stack_a)
 		}
 		current = current->next;
 	}
+	if (total_pairs == 0)
+		return (0);
 	return ((double)mistake / total_pairs);
 }
 
-int	adaptive_sort(t_all *data)
+void	adaptive_sort(t_all *data)
 {
 	double	disorder;
 
 	disorder = calculate_disorder(data->stack_a);
-	if (disorder > 0)
-	{
-		if (disorder < 0.2)
-			simple_sort(data);
-		else if (disorder < 0.5)
-			medium_sort(data);
-		else
-			complex_sort(data);
-	}
-	return (0);
+	if (disorder == 0)
+		return ;
+	if (disorder < 0.2)
+		simple_sort(data);
+	else if (disorder < 0.5)
+		medium_sort(data);
+	else
+		complex_sort(data);
 }

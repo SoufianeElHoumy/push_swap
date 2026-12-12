@@ -12,29 +12,29 @@
 
 #include "../push_swap.h"
 
-int	ft_atoi(char *str)// can overflow
+long	ft_atoi(char *str)
 {
 	long	i;
-	long	a;
-	long	b;
+	long	sign;
+	long	result;
 
 	i = 0;
-	a = 1;
-	b = 0;
+	sign = 1;
+	result = 0;
 	while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
-	{
 		i++;
-	}
 	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
-			a = a * -1;
+			sign = -1;
 		i++;
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		b = (b * 10) + str[i] - '0';
+		result = (result * 10) + str[i] - '0';
+		if (result * sign > 2147483647 || result * sign < -2147483648L)
+			return (2147483648L);
 		i++;
 	}
-	return ((int)b * a);
+	return (result * sign);
 }

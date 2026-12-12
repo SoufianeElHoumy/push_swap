@@ -15,10 +15,12 @@
 int	stacking(t_all *data, char *s)
 {
 	t_stack	*node;
-	int		number;
+	long	number;
 
 	number = ft_atoi(s);
-	node = new_node(number);
+	if (number > 2147483647 || number < -2147483648L)
+		return (1);
+	node = new_node((int)number);
 	if (node == NULL)
 		return (1);
 	adding_stack(data, &data->stack_a, node);

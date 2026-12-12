@@ -20,6 +20,7 @@ t_stack	*new_node(int number)
 	if (new == NULL)
 		return (NULL);
 	new->content = number;
+	new->rank = 0;
 	new->next = NULL;
 	return (new);
 }

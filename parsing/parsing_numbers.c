@@ -34,6 +34,8 @@ static	int	spliting_number(t_all *data, char *arg)
 	if (number == NULL)
 		return (1);
 	i = 0;
+	if (number[i] == NULL)
+		return (free_split(number), 1);
 	while (number[i])
 	{
 		if (alpha_checker(number[i]) == 1)
@@ -42,6 +44,7 @@ static	int	spliting_number(t_all *data, char *arg)
 			return (free_split(number), 1);
 		i++;
 	}
+	free_split(number);
 	return (0);
 }
 

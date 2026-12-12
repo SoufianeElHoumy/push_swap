@@ -22,16 +22,34 @@ static void	int_data(t_all *data)
 	data->strategy = ALGO_ADAPTIVE;
 }
 
+static int	is_sorted(t_stack *stack)
+{
+	while (stack && stack->next)
+	{
+		if (stack->content > stack->next->content)
+			return (0);
+		stack = stack->next;
+	}
+	return (1);
+}
+
 static void	execute_sort(t_all *data)
 {
+	if (is_sorted(data->stack_a))
+		return ;
+	if (data->elements_counter == 2)
+	{
+		sa(data, 0);
+		return ;
+	}
 	if (data->strategy == ALGO_SIMPLE)
 		simple_sort(data);
 	else if (data->strategy == ALGO_MEDIUM)
 		medium_sort(data);
+	else if (data->strategy == ALGO_COMPLEX)
+		complex_sort(data);
 	else if (data->strategy == ALGO_ADAPTIVE)
 		adaptive_sort(data);
-	else if (data->strategy == ALGO_COMPLEX)
-		simple_sort(data);
 }
 
 int	main(int arc, char **arv)
@@ -46,10 +64,10 @@ int	main(int arc, char **arv)
 		start = parsing_flag(&data, arc, arv);
 		if (parsing_numbers(&data, arc, arv, start) == 1)
 		{
-			ft_printf(1, "Error\n");
+			ft_printf(2, "Error\n");
 			exit (1);
 		}
-		if (adaptive_sort(&data) == 0)
+		if (data.stack_a == NULL)
 			return (0);
 		execute_sort(&data);
 	}
