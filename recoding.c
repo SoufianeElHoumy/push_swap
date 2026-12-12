@@ -1,4 +1,4 @@
-#include "push_swap.h"
+// #include "push_swap.h"
 
 // void	recoding(t_stack **stack, int value)
 // {
@@ -110,12 +110,33 @@
 
 
 
-int main()
+// int main()
+// {
+// 	int a[] = {1, 2, 3, 5, 4, -1};
+// 	int size = 0;
+// 	t_all data;
+
+// 	data = t_all{0};
+
+// }
+
+
+#include <unistd.h>
+
+int	main(int arc, char **arv)
 {
-	int a[] = {1, 2, 3, 5, 4, -1};
-	int size = 0;
-	t_all data;
+	int i = 0;
 
-	data = t_all{0};
-
+	if (arc == 4)
+	{
+		while(arv[1][i] != '\0' && (arv[2][0] != '\0' && arv[2][1] == '\0'&& arv[3][0] != '\0' && arv[3][1] == '\0'))
+		{
+			if (arv[1][i] == arv[2][0])
+				write(1, &arv[3][0], 1);
+			else
+				write(1, &arv[1][i], 1);
+			i++;
+		}
+	}
+	write(1, "\n", 1);
 }

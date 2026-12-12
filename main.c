@@ -6,20 +6,31 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:43 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/11 09:54:40 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:06:43 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	int_data(t_all *data)
+static void int_data(t_all *data)
 {
-	data->stack_a = NULL;
-	data->stack_b = NULL;
-	data->elements_counter = 0;
-	data->set = 0;
-	data->bench = 0;
-	data->strategy = ALGO_ADAPTIVE;
+    int i;
+
+    data->stack_a = NULL;
+    data->stack_b = NULL;
+    data->elements_counter = 0;
+    data->set = 0;
+    data->bench = 0;
+    data->strategy = ALGO_ADAPTIVE;
+    data->disorder = 0;
+    data->used = ALGO_ADAPTIVE;
+
+    i = 0;
+    while (i < OP_COUNT)
+    {
+        data->count[i] = 0;
+        i++;
+    }
 }
 
 static int	is_sorted(t_stack *stack)
@@ -70,6 +81,8 @@ int	main(int arc, char **arv)
 		if (data.stack_a == NULL)
 			return (0);
 		execute_sort(&data);
+		if (data.bench == 1)
+			ft_bench(&data);
 	}
 	return (0);
 }

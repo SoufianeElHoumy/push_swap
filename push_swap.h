@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 13:43:31 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:37:43 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ void	ft_putnbr(int fd, long nbr, int *count);
 void	ft_puthex(int fd, unsigned int nb, int *count, char *base);
 void	ft_putptr(int fd, void *add, int *count, char *base);
 int		ft_printf(int fd, const char *format, ...);
+void    ft_float(int fd, double num, int *count);
 
 t_stack	*new_node(int number);
 void	adding_stack(t_all *data, t_stack **stack, t_stack *new);
@@ -100,7 +101,9 @@ char	**ft_split(char const *s, char c);
 void	medium_sort(t_all *data);
 void	adaptive_sort(t_all *data);
 void	complex_sort(t_all *data);
-void	rotate_stack(t_all *data, int remamber);
+void	rotate_stack_simple(t_all *data, int pos);
+void	rotate_stack_medium(t_all *data, int remamber);
 
+void	ft_bench(t_all *data);
 
 #endif

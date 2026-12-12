@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 14:40:35 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/09 09:43:52 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:30:06 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ void	check_format(int fd, char c, int *count, va_list args)
 		ft_puthex(fd, va_arg(args, unsigned int), count, "0123456789abcdef");
 	else if (c == 'X')
 		ft_puthex(fd, va_arg(args, unsigned int), count, "0123456789ABCDEF");
-	// else if (c == 'f')
-	// 	ft_float(fd, va_arg(arg, double), count);
+	else if (c == 'f')
+		ft_float(fd, va_arg(args, double), count);
 	else if (c == '%')
 		ft_putchar(fd, '%', count);
 }

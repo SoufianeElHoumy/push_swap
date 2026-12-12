@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 19:06:37 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 13:37:56 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:00:31 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,12 @@ static void	ft_strategy(t_all *all, t_algo strategy)
 
 static void	ft_flag(t_all *all, char *s)
 {
-	if (ft_strncmp(s, "--simple", 9) == 0)
+	if (ft_strncmp(s, "--bench", 8) == 0)
+	{
+		all->bench = 1;
+		return ;
+	}
+	else if (ft_strncmp(s, "--simple", 9) == 0)
 		ft_strategy(all, ALGO_SIMPLE);
 	else if (ft_strncmp(s, "--medium", 9) == 0)
 		ft_strategy(all, ALGO_MEDIUM);
@@ -40,12 +45,10 @@ static void	ft_flag(t_all *all, char *s)
 		ft_strategy(all, ALGO_COMPLEX);
 	else if (ft_strncmp(s, "--adaptive", 11) == 0)
 		ft_strategy(all, ALGO_ADAPTIVE);
-	else if (ft_strncmp(s, "--bench", 8) == 0)
-		all->bench = 1;
 	else
 	{
 		ft_printf(2, "Error\n");
-		exit (1);
+		exit(1);
 	}
 }
 

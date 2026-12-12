@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:33 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 12:44:06 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:37:21 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,34 @@ int	ft_sqrt(int n)
 	return (i);
 }
 
-void	rotate_stack(t_all *data, int remamber)
+void	rotate_stack_simple(t_all *data, int pos)
+{
+	t_stack	*temp;
+	int		size_a;
+
+	size_a = 0;
+	temp = data->stack_a;
+	while (temp)
+	{
+		size_a++;
+		temp = temp->next;
+	}
+	if (pos <= size_a / 2)
+	{
+		while (pos-- > 0)
+			rotate_a(data, 0);
+	}
+	else
+	{
+		while (size_a - pos > 0)
+		{
+			reverse_rotate_a(data, 0);
+			pos++;
+		}
+	}
+}
+
+void	rotate_stack_medium(t_all *data, int remamber)
 {
 	t_stack	*temp;
 	int		size_b;
