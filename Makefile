@@ -12,7 +12,9 @@
 
 NAME = push_swap
 
-.PHONY: all clean fclean re
+BONUS_NAME = checker
+
+.PHONY: all clean fclean re bonus
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -42,19 +44,33 @@ SRC = main.c \
 	  the_algos/medium.c \
 	  the_algos/simple.c \
 	  the_algos/bench.c \
-	  stack_utils.c
+	  stack_utils.c \
+        init.c 
 
 OBJ = $(SRC:.c=.o)
+
+BONUS_SRC = $(filter-out main.c, $(SRC)) \
+            bonus/checker_bonus.c \
+            bonus/instructions_bonus.c \
+            bonus/get_next_line_bonus.c \
+            bonus/get_next_line_utils_bonus.c
+
+BONUS_OBJ = $(BONUS_SRC:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(BONUS_OBJ)
+	$(CC) $(CFLAGS) $(BONUS_OBJ) -o $(BONUS_NAME)
+
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(BONUS_OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 
 re: fclean all

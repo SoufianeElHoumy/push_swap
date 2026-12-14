@@ -58,7 +58,7 @@ typedef struct s_all
 	int			total;
 	int			count[OP_COUNT];
 	int			elements_counter;
-	long		disorder;
+	double		disorder;
 	t_algo		strategy;
 	t_algo		used;
 	int			set;
@@ -103,7 +103,8 @@ void	adaptive_sort(t_all *data);
 void	complex_sort(t_all *data);
 void	rotate_stack_simple(t_all *data, int pos);
 void	rotate_stack_medium(t_all *data, int remamber);
-
+void 	int_data(t_all *data);
+int		is_sorted(t_stack *stack);
 void	ft_bench(t_all *data);
 
 #endif

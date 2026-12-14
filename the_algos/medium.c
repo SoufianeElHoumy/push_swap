@@ -56,16 +56,19 @@ static void	process_chunks(t_all *data, int size, int chunk)
 	temp = data->stack_a;
 	while (temp)
 	{
-		count++;
+		if (temp->rank >= min && temp->rank <= max)
+			count++;
 		temp = temp->next;
 	}
 	while (i < count && data->stack_a)
 	{
 		if (data->stack_a->rank >= min && data->stack_a->rank <= max)
+		{
 			push_a_to_b(data);
+			i++;
+		}
 		else
 			rotate_a(data, 0);
-		i++;
 	}
 }
 

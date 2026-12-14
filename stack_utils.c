@@ -99,7 +99,7 @@ void	rotate_stack_medium(t_all *data, int remamber)
 	}
 	else
 	{
-		while (size_b - remamber > 0)
+		while (remamber < size_b)
 		{
 			reverse_rotate_b(data, 0);
 			remamber++;
