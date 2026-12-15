@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:23:21 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 11:49:32 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:30:45 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,17 +49,17 @@ void	adaptive_sort(t_all *data)
 		return ;
 	if (disorder < 0.2)
 	{
-		data->used = ALGO_SIMPLE;
+		data->used = ALGO_ADAPTIVE;
 		simple_sort(data);
 	}
 	else if (disorder < 0.5)
 	{
-		data->used = ALGO_MEDIUM;
+		data->used = ALGO_ADAPTIVE;
 		medium_sort(data);
 	}
 	else
 	{
-		data->used = ALGO_COMPLEX;
+		data->used = ALGO_ADAPTIVE;
 		complex_sort(data);
 	}
 }

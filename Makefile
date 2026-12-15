@@ -6,7 +6,7 @@
 #    By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/03 16:36:44 by soel-hou          #+#    #+#              #
-#    Updated: 2026/12/15 10:38:00 by soel-hou         ###   ########.fr        #
+#    Updated: 2026/12/15 16:40:09 by soel-hou         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,7 @@ BONUS_NAME = checker
 .PHONY: all clean fclean re bonus
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -g -Wall -Wextra -Werror
 
 SRC = main.c \
       ft_printf/ft_putchar.c \
@@ -46,6 +46,7 @@ SRC = main.c \
 	  the_algos/bench.c \
 	  stack_utils.c \
 	  init.c \
+	  small_sort_util.c \
 	  chunking.c 
 
 OBJ = $(SRC:.c=.o)

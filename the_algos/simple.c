@@ -6,13 +6,13 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:29:41 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/13 16:52:25 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:25:54 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	min_to_top(t_all *data)
+void	min_to_top(t_all *data)
 {
 	t_stack	*temp;
 	int		min;

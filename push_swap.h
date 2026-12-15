@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 11:49:44 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:07:36 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,5 +111,7 @@ void	int_data(t_all *data);
 int		is_sorted(t_stack *stack);
 void	ft_bench(t_all *data);
 double	calculate_disorder(t_stack *stack_a);
+void	small_sort(t_all *data);
+void	min_to_top(t_all *data);
 
 #endif

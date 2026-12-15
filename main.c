@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:43 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 11:49:11 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:31:13 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ static void	execute_sort(t_all *data)
 		return ;
 	if (data->strategy != ALGO_ADAPTIVE)
 		data->used = data->strategy;
-	if (data->elements_counter == 2)
+	if (data->elements_counter <= 5)
 	{
-		sa(data, 0);
+		small_sort(data);
 		return ;
 	}
-	if (data->strategy == ALGO_SIMPLE)
+	else if (data->strategy == ALGO_SIMPLE)
 		simple_sort(data);
 	else if (data->strategy == ALGO_MEDIUM)
 		medium_sort(data);
