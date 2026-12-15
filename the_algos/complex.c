@@ -6,35 +6,11 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:23:21 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 12:43:34 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:55:13 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-static void	ranking(t_stack *stack_a)
-{
-	t_stack	*temp;
-	t_stack	*current;
-	int		rank;
-
-	current = stack_a;
-	if (current == NULL)
-		return ;
-	while (current)
-	{
-		rank = 0;
-		temp = stack_a;
-		while (temp)
-		{
-			if (temp->content < current->content)
-				rank++;
-			temp = temp->next;
-		}
-		current->rank = rank;
-		current = current->next;
-	}
-}
 
 void	complex_sort(t_all *data)
 {

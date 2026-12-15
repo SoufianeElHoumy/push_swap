@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:33 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/12 14:37:21 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:47:16 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,18 +41,6 @@ void	adding_stack(t_all *data, t_stack **stack, t_stack *new)
 	data->elements_counter++;
 }
 
-int	ft_sqrt(int n)
-{
-	int	i;
-
-	i = 0;
-	while ((i + 1) * (i + 1) <= n)
-	{
-		i++;
-	}
-	return (i);
-}
-
 void	rotate_stack_simple(t_all *data, int pos)
 {
 	t_stack	*temp;
@@ -80,29 +68,16 @@ void	rotate_stack_simple(t_all *data, int pos)
 	}
 }
 
-void	rotate_stack_medium(t_all *data, int remamber)
+int	count_chunk(t_stack *stack, int min, int max)
 {
-	t_stack	*temp;
-	int		size_b;
+	int	count;
 
-	size_b = 0;
-	temp = data->stack_b;
-	while (temp)
+	count = 0;
+	while (stack)
 	{
-		size_b++;
-		temp = temp->next;
+		if (stack->rank >= min && stack->rank <= max)
+			count++;
+		stack = stack->next;
 	}
-	if (remamber <= size_b / 2)
-	{
-		while (remamber-- > 0)
-			rotate_b(data, 0);
-	}
-	else
-	{
-		while (remamber < size_b)
-		{
-			reverse_rotate_b(data, 0);
-			remamber++;
-		}
-	}
+	return (count);
 }

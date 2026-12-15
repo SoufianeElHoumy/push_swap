@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:50:14 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 12:39:00 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 10:18:00 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	sa(t_all *data, int skip)
 	value = temp->content;
 	temp->content = temp->next->content;
 	temp->next->content = value;
-	if(skip)
+	if (skip)
 		return ;
 	write(1, "sa\n", 3);
 	data->count[SA]++;
@@ -40,7 +40,7 @@ void	sb(t_all *data, int skip)
 	value = temp->content;
 	temp->content = temp->next->content;
 	temp->next->content = value;
-	if(skip)
+	if (skip)
 		return ;
 	write(1, "sb\n", 3);
 	data->count[SB]++;

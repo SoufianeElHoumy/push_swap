@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-bran <sel-bran@student.42.fr>          +#+  +:+       +#+        */
+/*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:05:27 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 13:20:25 by sel-bran         ###   ########.fr       */
+/*   Updated: 2026/12/13 16:05:24 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ long	ft_atoi(char *str)
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		result = (result * 10) + str[i] - '0';
-		if (result * sign > 2147483647 || result * sign < -2147483648L)
-			return (2147483648L);
+		if (result * sign > 2147483647 || result * sign < -2147483648)
+			return (2147483648);
 		i++;
 	}
 	return (result * sign);

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 11:03:37 by soel-hou          #+#    #+#             */
+/*   Updated: 2026/12/15 11:08:27 by soel-hou         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "checker_bonus.h"
 
 static int	read_instructions(t_all *data)
@@ -38,11 +50,11 @@ int	main(int argc, char **argv)
 		ft_printf(2, "Error\n");
 		return (1);
 	}
-    if (read_instructions(&data) == 0)
+	if (read_instructions(&data) == 0)
 	{
 		ft_printf(2, "Error\n");
 		return (1);
 	}
-    print_result(&data);
+	print_result(&data);
 	return (0);
 }

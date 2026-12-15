@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:43 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/12 14:06:43 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:49:11 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static void	execute_sort(t_all *data)
 {
+	data->disorder = (long)(calculate_disorder(data->stack_a) * 10000);
 	if (is_sorted(data->stack_a))
 		return ;
 	if (data->strategy != ALGO_ADAPTIVE)

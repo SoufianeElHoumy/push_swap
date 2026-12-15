@@ -6,13 +6,13 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:23:21 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/12 14:43:45 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:49:32 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static double	calculate_disorder(t_stack *stack_a)
+double	calculate_disorder(t_stack *stack_a)
 {
 	t_stack	*temp;
 	t_stack	*current;
@@ -39,7 +39,6 @@ static double	calculate_disorder(t_stack *stack_a)
 	return ((double)mistake / total_pairs);
 }
 
-
 void	adaptive_sort(t_all *data)
 {
 	double	disorder;
@@ -64,4 +63,3 @@ void	adaptive_sort(t_all *data)
 		complex_sort(data);
 	}
 }
-
