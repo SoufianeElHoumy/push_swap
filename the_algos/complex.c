@@ -6,11 +6,21 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:23:21 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 13:55:13 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:42:19 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+static int	looping(int max_rank)
+{
+	int	max_bits;
+
+	max_bits = 0;
+	while ((max_rank >> max_bits) != 0)
+		max_bits++;
+	return (max_bits);
+}
 
 void	complex_sort(t_all *data)
 {
@@ -21,9 +31,7 @@ void	complex_sort(t_all *data)
 
 	ranking(data->stack_a);
 	max_rank = data->elements_counter - 1;
-	max_bits = 0;
-	while ((max_rank >> max_bits) != 0)
-		max_bits++;
+	max_bits = looping(max_rank);
 	bit = 0;
 	while (bit < max_bits)
 	{

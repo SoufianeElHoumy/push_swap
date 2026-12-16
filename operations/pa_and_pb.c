@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:41:20 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/06 17:39:19 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:40:24 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,3 @@ void	push_b_to_a(t_all *data)
 	write(1, "pa\n", 3);
 	data->count[PA]++;
 }
-// int main()
-// {
-// 	t_stack *head;
-// 	t_stack *head1 = NULL;
-// 	t_stack c = {3, NULL};
-// 	t_stack b = {2, &c};
-// 	t_stack a = {1, &b};
-// 	// t_stack x = {NULL};
-// 	head = &a;
-// 	// head1 = &x;
-
-// 	push_a_to_b(&head, &head1);
-// 	while(head1)
-// 	{
-// 		printf("%d ", head1->content);
-// 		head1 = head1->next;
-// 	}
-// }

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:08:14 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/10 12:37:47 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:40:37 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,20 +63,3 @@ void	rra_and_rrb(t_all *data)
 	write(1, "rrr\n", 4);
 	data->count[RRR]++;
 }
-
-// int main()
-// {
-// 	t_stack *head;
-// 	t_stack d = {4, NULL};
-// 	t_stack c = {3, &d};
-// 	t_stack b = {2, &c};
-// 	t_stack a = {1, &b};
-// 	head = &a;
-
-// 	reverse_rotate_b(&head);
-// 	while(head)
-// 	{
-// 		printf("%d ", head->content);
-// 		head = head->next;
-// 	}
-// }

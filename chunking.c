@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:36:51 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 10:49:13 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:32:05 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,10 @@ int	ft_sqrt(int n)
 	int	i;
 
 	i = 0;
-	while ((i + 1) * (i + 1) <= n)
+	while (i * i <= n)
 	{
+		if (i * i == n)
+			return (i);
 		i++;
 	}
 	return (i);

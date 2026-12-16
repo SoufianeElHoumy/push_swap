@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 11:50:14 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 10:18:00 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:40:41 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,3 @@ void	ss(t_all *data)
 	write(1, "ss\n", 3);
 	data->count[SS]++;
 }
-// int main()
-// {
-// 	t_stack *head;
-// 	t_stack c = {3, NULL};
-// 	t_stack b = {2, &c};
-// 	t_stack a = {1, &b};
-// 	head = &a;
-
-// 	sb(&head);
-// 	while(head)
-// 	{
-// 		printf("%d ", head->content);
-// 		head = head->next;
-// 	}
-// }
