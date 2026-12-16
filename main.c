@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:55:43 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 17:31:13 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:14:42 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,9 @@
 
 static void	execute_sort(t_all *data)
 {
-	data->disorder = (long)(calculate_disorder(data->stack_a) * 10000);
-	if (is_sorted(data->stack_a))
+	data->disorder = calculate_disorder(data->stack_a);
+	if (is_sorted(data->stack_a) == 1)
 		return ;
-	if (data->strategy != ALGO_ADAPTIVE)
-		data->used = data->strategy;
 	if (data->elements_counter <= 5)
 	{
 		small_sort(data);
@@ -34,6 +32,20 @@ static void	execute_sort(t_all *data)
 		adaptive_sort(data);
 }
 
+static void	ft_clean(t_stack *stack_a)
+{
+	t_stack	*tmp;
+
+	tmp = stack_a->next;
+	while (stack_a->next != NULL)
+	{
+		free(stack_a);
+		stack_a = tmp;
+		tmp = tmp->next;
+	}
+	free(stack_a);
+}
+
 int	main(int arc, char **arv)
 {
 	t_all	data;
@@ -46,6 +58,7 @@ int	main(int arc, char **arv)
 		start = parsing_flag(&data, arc, arv);
 		if (parsing_numbers(&data, arc, arv, start) == 1)
 		{
+			ft_clean(data.stack_a);
 			ft_printf(2, "Error\n");
 			exit (1);
 		}
@@ -55,5 +68,6 @@ int	main(int arc, char **arv)
 		if (data.bench == 1)
 			ft_bench(&data);
 	}
+	ft_clean(data.stack_a);
 	return (0);
 }

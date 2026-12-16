@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:19:47 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 17:29:16 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:51:16 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,7 @@ void	ft_bench(t_all *data)
 		total_ops += data->count[i];
 		i++;
 	}
-	ft_printf(2, "[bench] disorder: %f\n", (double)data->disorder / 10000.0);
-	data->disorder = data->disorder / 10000.0;
+	ft_printf(2, "[bench] disorder: %f%%\n", data->disorder * 100);
 	print_strategy(data);
 	ft_printf(2, "[bench] total_ops: %d\n", total_ops);
 	print_ops(data);
