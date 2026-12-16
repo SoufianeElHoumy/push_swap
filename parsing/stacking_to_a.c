@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:03:50 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:17 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:56:45 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	stacking(t_all *data, char *s)
 	long	number;
 
 	number = ft_atoi(s);
-	if (number > 2147483647 || number < -2147483648)
+	if (number == 2147483648)
 		return (1);
 	node = new_node((int)number);
 	if (node == NULL)

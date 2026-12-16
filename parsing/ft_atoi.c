@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:05:27 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/13 16:05:24 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:06:26 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ long	ft_atoi(char *str)
 	i = 0;
 	sign = 1;
 	result = 0;
-	while ((str[i] >= 9 && str[i] <= 13) || str[i] == ' ')
+	while (str[i] == ' ')
 		i++;
 	if (str[i] == '-' || str[i] == '+')
 	{
@@ -29,6 +29,8 @@ long	ft_atoi(char *str)
 			sign = -1;
 		i++;
 	}
+	if (str[i] == '-' || str[i] == '+')
+		return (2147483648);
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		result = (result * 10) + str[i] - '0';
