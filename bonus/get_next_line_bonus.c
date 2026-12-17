@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:49:01 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/11/18 13:00:52 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:30:54 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,11 @@ char	*get_next_line(int fd)
 	char		*result;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
+	{
+		free(reminder);
+		reminder = NULL;
 		return (NULL);
+	}
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (buffer == NULL)
 		return (NULL);
