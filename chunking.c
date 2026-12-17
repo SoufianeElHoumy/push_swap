@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 10:36:51 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/16 20:32:05 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:07:42 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ void	move_chunk(t_all *data, int count, int min, int max)
 	{
 		if (data->stack_a->rank >= min && data->stack_a->rank <= max)
 		{
-			push_a_to_b(data);
+			push_a_to_b(data, 0);
 			count--;
 		}
 		else

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:23:21 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/16 17:42:19 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:06:14 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,13 @@ void	complex_sort(t_all *data)
 		while (i < data->elements_counter)
 		{
 			if (((data->stack_a->rank >> bit) & 1) == 0)
-				push_a_to_b(data);
+				push_a_to_b(data, 0);
 			else
 				rotate_a(data, 0);
 			i++;
 		}
 		while (data->stack_b)
-			push_b_to_a(data);
+			push_b_to_a(data, 0);
 		bit++;
 	}
 }

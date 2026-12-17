@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 08:55:07 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 17:07:36 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:05:44 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,8 @@ typedef struct s_all
 void	sa(t_all *data, int skip);
 void	sb(t_all *data, int skip);
 void	ss(t_all *data);
-void	push_a_to_b(t_all *data);
-void	push_b_to_a(t_all *data);
+void	push_a_to_b(t_all *data, int skip);
+void	push_b_to_a(t_all *data, int skip);
 void	rotate_a(t_all *data, int skip);
 void	rotate_b(t_all *data, int skip);
 void	rotate_a_and_b(t_all *data);

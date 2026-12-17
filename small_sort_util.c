@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:38:33 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 19:03:41 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:07:26 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,10 @@ void	small_sort(t_all *data)
 		while (stack_size(data->stack_a) > 3)
 		{
 			min_to_top(data);
-			push_a_to_b(data);
+			push_a_to_b(data, 0);
 		}
 		sort_three(data);
 		while (data->stack_b)
-			push_b_to_a(data);
+			push_b_to_a(data, 0);
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:05:10 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/15 10:49:25 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:06:27 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,6 @@ void	medium_sort(t_all *data)
 	while (data->stack_b)
 	{
 		max_to_top(data);
-		push_b_to_a(data);
+		push_b_to_a(data, 0);
 	}
 }
