@@ -6,7 +6,7 @@
 /*   By: soel-hou <soel-hou@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 11:49:01 by soel-hou          #+#    #+#             */
-/*   Updated: 2026/12/17 15:30:54 by soel-hou         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:32:49 by soel-hou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,11 +110,7 @@ char	*get_next_line(int fd)
 	if (result == NULL)
 		return (free(buffer), NULL);
 	if (update_reminder_after_line(&reminder) == 0)
-	{
-		free(result);
-		free(buffer);
-		return (NULL);
-	}
+		return (free(result), free(buffer), NULL);
 	free(buffer);
 	return (result);
 }
